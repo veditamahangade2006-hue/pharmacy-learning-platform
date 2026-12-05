@@ -4,157 +4,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pharmacy Learning Platform</title>
+<title>PharmaLearn | Pharmacy Learning Platform</title>
 <style>
-:root {
-  --navy:#172b4d;
-  --blue:#315cba;
-  --light:#f4f7fc;
-  --text:#243047;
-  --muted:#718096;
-  --border:#e3e9f2;
-}
+:root{--navy:#172b4d;--blue:#315cba;--light:#f4f7fc;--text:#243047;--muted:#718096;--border:#e3e9f2}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--text)}
-header{height:65px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 22px;gap:14px;position:sticky;top:0;z-index:5}
-.logo{font-size:19px;font-weight:700;color:var(--navy)}
+header{height:65px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:14px;position:sticky;top:0;z-index:5}
+.logo{font-size:20px;font-weight:bold;color:var(--navy)}
 .menu-btn{border:0;background:none;font-size:23px;cursor:pointer}
 .layout{display:flex;min-height:calc(100vh - 65px)}
-aside{width:235px;background:white;border-right:1px solid var(--border);padding:18px 12px;transition:width .2s;flex-shrink:0}
-aside.collapsed{width:68px}
+aside{width:230px;background:white;border-right:1px solid var(--border);padding:18px 12px;flex-shrink:0;transition:.2s}
+aside.collapsed{width:65px}
 .nav-item{display:flex;align-items:center;gap:13px;padding:13px 12px;border-radius:9px;margin-bottom:5px;color:#536178;cursor:pointer;font-size:14px}
 .nav-item:hover,.nav-item.active{background:#edf2ff;color:var(--blue)}
 .nav-icon{font-size:18px;min-width:20px;text-align:center}
 aside.collapsed .nav-label{display:none}
-main{padding:30px;width:100%;max-width:1150px;margin:0 auto}
-.welcome{margin-bottom:25px}
-h1{font-size:27px;color:var(--navy);margin:0 0 9px}
+main{padding:28px;width:100%;max-width:1200px;margin:auto}
+h1{font-size:27px;color:var(--navy);margin:0 0 10px}
+h2{font-size:19px;color:var(--navy)}
+h3{font-size:16px;color:var(--navy)}
 p{line-height:1.6}
 .muted{color:var(--muted)}
-.card{background:white;border:1px solid var(--border);border-radius:13px;padding:22px;margin-bottom:18px}
-.card h2{font-size:18px;margin:0 0 14px;color:var(--navy)}
+.card{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 .option{background:white;border:1px solid var(--border);padding:18px;border-radius:11px;cursor:pointer;text-align:left}
 .option:hover{border-color:var(--blue);background:#f8faff}
-.option strong{display:block;color:var(--navy);margin-bottom:7px}
+.option strong{display:block;color:var(--navy);margin-bottom:8px}
 .option span{font-size:13px;color:var(--muted)}
-select{width:100%;padding:13px;border:1px solid var(--border);border-radius:8px;background:white;font-size:15px;margin:8px 0 16px}
-button.primary{background:var(--blue);color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-size:14px}
-button.secondary{background:white;border:1px solid var(--border);border-radius:8px;padding:10px 15px;cursor:pointer}
+button{cursor:pointer}
+.primary{background:var(--blue);color:white;border:0;border-radius:8px;padding:11px 16px}
+.secondary{background:white;border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text)}
+.back{border:0;background:none;color:var(--blue);padding:8px 0;margin-bottom:12px}
+select,input,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:white;font:inherit;margin:7px 0 15px}
 .breadcrumb{font-size:13px;color:var(--muted);margin-bottom:18px}
-.subject{padding:14px;border:1px solid var(--border);border-radius:9px;margin:8px 0;background:white}
-.subject button{float:right}
+.hidden{display:none!important}
+.subject,.chapter,.topic{border:1px solid var(--border);border-radius:9px;background:white;margin:9px 0;padding:14px}
+.subject{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chapter-title{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.topic{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.topic.done{border-color:#86c99c;background:#f2fbf4}
+.pill{font-size:11px;background:#edf2ff;color:var(--blue);padding:5px 8px;border-radius:20px}
+.columns{display:grid;grid-template-columns:minmax(220px,280px) 1fr;gap:16px}
+.topic-link{display:block;text-align:left;width:100%;border:0;background:white;padding:11px;border-radius:7px;margin:4px 0;color:var(--text)}
+.topic-link:hover,.topic-link.selected{background:#edf2ff;color:var(--blue)}
+.note-area{min-height:180px;resize:vertical}
+.notice{background:#fff8e8;border:1px solid #f1dfb3;padding:12px;border-radius:8px;font-size:13px;color:#76551a}
+.progress-track{height:8px;background:#e8edf5;border-radius:10px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:#4b9b69;width:0}
 .hidden{display:none}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 @media(max-width:700px){
  aside{position:fixed;z-index:4;top:65px;bottom:0;left:0;box-shadow:3px 0 12px #0001}
  aside.collapsed{width:0;padding:0;overflow:hidden;border:0}
- main{padding:20px 14px}
+ main{padding:20px 13px}
+ .columns{grid-template-columns:1fr}
  h1{font-size:23px}
 }
 </style>
 </head>
 <body>
 <header>
-  <button class="menu-btn" onclick="toggleSidebar()" aria-label="Toggle menu">☰</button>
-  <div class="logo">PharmaLearn</div>
-  <span class="muted" style="margin-left:auto;font-size:13px">Learn • Revise • Explore</span>
+<button class="menu-btn" onclick="toggleSidebar()">☰</button>
+<div class="logo">PharmaLearn</div>
+<span class="muted" style="margin-left:auto;font-size:13px">Learn • Revise • Explore</span>
 </header>
 
 <div class="layout">
 <aside id="sidebar">
-  <div class="nav-item active" onclick="showPage('home',this)"><span class="nav-icon">⌂</span><span class="nav-label">Home</span></div>
-  <div class="nav-item" onclick="showPage('syllabus',this)"><span class="nav-icon">📚</span><span class="nav-label">Full Syllabus</span></div>
-  <div class="nav-item" onclick="showPage('revision',this)"><span class="nav-icon">📝</span><span class="nav-label">Exam Revision</span></div>
-  <div class="nav-item" onclick="showPage('explore',this)"><span class="nav-icon">🔎</span><span class="nav-label">Explore Knowledge</span></div>
-  <div class="nav-item" onclick="showPage('calendar',this)"><span class="nav-icon">📅</span><span class="nav-label">Calendar</span></div>
-  <div class="nav-item" onclick="showPage('saved',this)"><span class="nav-icon">🔖</span><span class="nav-label">Saved Resources</span></div>
-  <div class="nav-item" onclick="showPage('workspace',this)"><span class="nav-icon">✍️</span><span class="nav-label">My Workspace</span></div>
-  <div class="nav-item" onclick="showPage('progress',this)"><span class="nav-icon">📊</span><span class="nav-label">My Progress</span></div>
-  <div class="nav-item" onclick="showPage('assistant',this)"><span class="nav-icon">🤖</span><span class="nav-label">AI Assistant</span></div>
+<div class="nav-item active" onclick="showPage('home',this)"><span class="nav-icon">⌂</span><span class="nav-label">Home</span></div>
+<div class="nav-item" onclick="showPage('syllabus',this)"><span class="nav-icon">📚</span><span class="nav-label">Full Syllabus</span></div>
+<div class="nav-item" onclick="showPage('revision',this)"><span class="nav-icon">📝</span><span class="nav-label">Exam Revision</span></div>
+<div class="nav-item" onclick="showPage('explore',this)"><span class="nav-icon">🔎</span><span class="nav-label">Explore Knowledge</span></div>
+<div class="nav-item" onclick="showPage('calendar',this)"><span class="nav-icon">📅</span><span class="nav-label">Calendar</span></div>
+<div class="nav-item" onclick="showPage('saved',this)"><span class="nav-icon">🔖</span><span class="nav-label">Saved Resources</span></div>
+<div class="nav-item" onclick="showPage('workspace',this)"><span class="nav-icon">✍️</span><span class="nav-label">My Workspace</span></div>
+<div class="nav-item" onclick="showPage('progress',this)"><span class="nav-icon">📊</span><span class="nav-label">My Progress</span></div>
+<div class="nav-item" onclick="showPage('assistant',this)"><span class="nav-icon">🤖</span><span class="nav-label">AI Assistant</span></div>
 </aside>
 
 <main>
 <section id="home">
-  <div class="welcome">
-    <h1>Welcome to PharmaLearn</h1>
-    <p class="muted">Your learning space for pharmacy education, exam preparation and deeper scientific understanding.</p>
-  </div>
-  <div class="grid">
-    <button class="option" onclick="showPage('syllabus')"><strong>📚 Full Syllabus Coverage</strong><span>Learn every subject and topic in detail.</span></button>
-    <button class="option" onclick="showPage('revision')"><strong>📝 Last-Minute Exam Revision</strong><span>Revise important topics and practise questions.</span></button>
-    <button class="option" onclick="showPage('explore')"><strong>🔎 Explore Knowledge</strong><span>Go beyond your syllabus and explore pharmacy.</span></button>
-  </div>
-  <div class="card" style="margin-top:22px">
-    <h2>Start learning</h2>
-    <p class="muted">Choose a learning section from the cards above or use the navigation panel.</p>
-  </div>
+<h1>Welcome to PharmaLearn</h1>
+<p class="muted">Your learning space for pharmacy education, exam preparation and scientific exploration.</p>
+<div class="grid">
+<button class="option" onclick="showPage('syllabus')"><strong>📚 Full Syllabus Coverage</strong><span>Detailed learning, subject by subject.</span></button>
+<button class="option" onclick="showPage('revision')"><strong>📝 Exam Revision</strong><span>Prepare with focused revision resources.</span></button>
+<button class="option" onclick="showPage('explore')"><strong>🔎 Explore Knowledge</strong><span>Discover research and knowledge beyond the syllabus.</span></button>
+</div>
+<div class="card">
+<h2>Continue learning</h2>
+<p class="muted">Start with Full Syllabus Coverage to explore the Third Year Pharm.D subjects.</p>
+<button class="primary" onclick="showPage('syllabus')">Explore syllabus →</button>
+</div>
 </section>
 
 <section id="syllabus" class="hidden">
-  <div class="breadcrumb">Home / Full Syllabus</div>
-  <h1>Full Syllabus Coverage</h1>
-  <p class="muted">Choose your course, university and academic year to access your subjects.</p>
-  <div class="card">
-    <h2>Academic selection</h2>
-    <label>Course</label>
-    <select id="course"><option value="pharmd">Doctor of Pharmacy (Pharm.D)</option></select>
-    <label>University</label>
-    <select id="university"><option value="sppu">Savitribai Phule Pune University (SPPU)</option></select>
-    <label>Academic year</label>
-    <select id="year">
-      <option value="">Select academic year</option>
-      <option value="1">First Year</option>
-      <option value="2">Second Year</option>
-      <option value="3">Third Year</option>
-      <option value="4">Fourth Year</option>
-      <option value="5">Fifth Year</option>
-      <option value="6">Sixth Year – Internship</option>
-    </select>
-    <button class="primary" onclick="loadSubjects()">View Subjects</button>
-  </div>
-  <div id="subjectArea"></div>
+<div class="breadcrumb">Home / Full Syllabus</div>
+<h1>Full Syllabus Coverage</h1>
+<p class="muted">Choose your academic details to access your subjects.</p>
+<div class="card">
+<label>Course</label>
+<select><option>Doctor of Pharmacy (Pharm.D)</option></select>
+<label>University</label>
+<select><option>Savitribai Phule Pune University (SPPU)</option></select>
+<label>Academic year</label>
+<select id="year">
+<option value="">Select academic year</option>
+<option value="1">First Year</option><option value="2">Second Year</option>
+<option value="3">Third Year</option><option value="4">Fourth Year</option>
+<option value="5">Fifth Year</option><option value="6">Sixth Year – Internship</option>
+</select>
+<button class="primary" onclick="loadSubjects()">View Subjects</button>
+</div>
+<div id="subjectArea"></div>
+</section>
+
+<section id="subjectPage" class="hidden">
+<button class="back" onclick="showPage('syllabus')">← Back to subjects</button>
+<div class="breadcrumb" id="subjectCrumb"></div>
+<h1 id="subjectHeading"></h1>
+<p class="muted">Select a chapter and topic to begin learning.</p>
+<div class="notice">This is an initial learning structure. Topic lists will be checked and completed against the official university syllabus before final publication.</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+<strong>Subject progress</strong><span id="subjectPercent" class="pill">0% completed</span>
+</div>
+<div class="progress-track"><div id="subjectProgress" class="progress-fill"></div></div>
+</div>
+<div id="chapterArea"></div>
+</section>
+
+<section id="topicPage" class="hidden">
+<button class="back" onclick="showPage('subjectPage')">← Back to chapter</button>
+<div class="breadcrumb" id="topicCrumb"></div>
+<h1 id="topicHeading"></h1>
+<div class="columns">
+<div class="card">
+<h3>Topic navigation</h3>
+<div id="topicNavigation"></div>
+</div>
+<div>
+<div class="card">
+<h2>Learning material</h2>
+<p class="muted">This is where the detailed topic notes, explanations, diagrams and references will appear.</p>
+<div class="notice">Content placeholder: the editorial team will add verified, exam-ready notes here.</div>
+<h3>Topic overview</h3>
+<p id="topicDescription">Your topic learning material will be organised here.</p>
+<h3>Study notes</h3>
+<textarea id="personalNote" class="note-area" placeholder="Write your personal notes here..."></textarea>
+<button class="primary" onclick="saveNote()">Save personal note</button>
+<button class="secondary" onclick="bookmarkTopic()">☆ Bookmark</button>
+</div>
+<div class="card">
+<h2>Topic completion</h2>
+<p class="muted">Mark this topic as completed when you finish studying it.</p>
+<button class="primary" id="completeButton" onclick="toggleComplete()">Mark as completed ✓</button>
+</div>
+</div>
+</div>
 </section>
 
 <section id="revision" class="hidden">
-  <div class="breadcrumb">Home / Exam Revision</div>
-  <h1>Last-Minute Exam Revision</h1>
-  <div class="card">
-    <h2>Prepare smarter</h2>
-    <p>Access exam-focused resources organised around your subjects and topics.</p>
-    <ul>
-      <li>Previous year question papers</li>
-      <li>Important and expected questions</li>
-      <li>Short notes and quick revision sheets</li>
-      <li>Flowcharts and important diagrams</li>
-      <li>MCQs and practice tests</li>
-    </ul>
-    <p class="muted">Subject-wise revision resources will be added as the platform develops.</p>
-  </div>
+<h1>Last-Minute Exam Revision</h1>
+<div class="card"><h2>Exam preparation</h2><p>Previous year questions, short notes, revision sheets, important diagrams and practice tests will be organised here.</p><p class="muted">Only verified previous year questions will be labelled as PYQs. Expected questions will be clearly marked as predictions.</p></div>
 </section>
-
 <section id="explore" class="hidden">
-  <div class="breadcrumb">Home / Explore Knowledge</div>
-  <h1>Explore Knowledge</h1>
-  <div class="card">
-    <h2>Learn beyond the syllabus</h2>
-    <p>Explore research, scientific developments and interdisciplinary topics at your own pace.</p>
-    <ul>
-      <li>In-depth topic exploration</li>
-      <li>Research papers and scientific articles</li>
-      <li>Pharmacy and healthcare developments</li>
-      <li>Research and writing workspace</li>
-    </ul>
-    <p class="muted">Research tools and learning resources are planned for future development.</p>
-  </div>
+<h1>Explore Knowledge</h1>
+<div class="card"><h2>Go beyond your syllabus</h2><p>Explore research papers, scientific articles, interdisciplinary topics and new developments in pharmacy and healthcare.</p></div>
 </section>
-
-<section id="calendar" class="hidden"><h1>My Calendar</h1><div class="card"><p class="muted">Your study planner and academic calendar will be available here.</p></div></section>
-<section id="saved" class="hidden"><h1>Saved Resources</h1><div class="card"><p class="muted">Your bookmarked notes and resources will appear here.</p></div></section>
-<section id="workspace" class="hidden"><h1>My Workspace</h1><div class="card"><p class="muted">A private space for your notes, drafts and projects will be available here.</p></div></section>
-<section id="progress" class="hidden"><h1>My Progress</h1><div class="card"><p class="muted">Track your topic completion, test scores and learning progress here.</p></div></section>
-<section id="assistant" class="hidden"><h1>AI Assistant</h1><div class="card"><p class="muted">A contextual pharmacy learning assistant is planned for a future update.</p></div></section>
-
+<section id="calendar" class="hidden"><h1>My Calendar</h1><div class="card"><p>Your study planner and academic calendar will be developed here.</p></div></section>
+<section id="saved" class="hidden"><h1>Saved Resources</h1><div class="card"><p>Your bookmarked resources will appear here.</p></div></section>
+<section id="workspace" class="hidden"><h1>My Workspace</h1><div class="card"><p>Your private notes, drafts and research projects will be developed here.</p></div></section>
+<section id="progress" class="hidden"><h1>My Progress</h1><div class="card"><p>Your completed topics and learning progress will be displayed here.</p><div id="overallProgress"></div></div></section>
+<section id="assistant" class="hidden"><h1>AI Assistant</h1><div class="card"><p>A contextual pharmacy learning assistant will be added in a future development stage.</p></div></section>
 <footer>PharmaLearn · Built for pharmacy learners</footer>
 </main>
 </div>
@@ -169,25 +191,149 @@ const subjects = {
 6:["Internship / Residency Training"]
 };
 
-function toggleSidebar(){
- document.getElementById('sidebar').classList.toggle('collapsed');
-}
+// Initial chapter and topic framework for Third Year.
+// We will verify and expand these lists against the official syllabus.
+const courseContent = {
+"Pharmacology-II":[
+["Drugs Acting on Blood and Blood-Forming Organs",["Introduction to haemostasis","Coagulation mechanism","Anticoagulants","Thrombolytic drugs","Antiplatelet drugs","Haemopoietics and plasma expanders"]],
+["Drugs Acting on the Kidney",["Urine formation","Diuretics: classification and mechanism","Individual classes of diuretics","Antidiuretic drugs"]],
+["Drugs Acting on the Cardiovascular System",["Introduction to cardiovascular pharmacology","Antihypertensive drugs","Antianginal drugs","Drugs used in heart failure"]],
+["Drugs Acting on the Respiratory System",["Bronchodilators","Drugs used in asthma","Antitussives and expectorants"]],
+["Chemotherapy",["General principles of chemotherapy","Antibacterial drugs","Antitubercular drugs","Antimalarial drugs"]]
+],
+"Pharmaceutical Analysis":[
+["Introduction and Analytical Methods",["Introduction to pharmaceutical analysis","Errors and accuracy","Standards and standardisation"]],
+["Titrimetric Methods",["Acid-base titrations","Non-aqueous titrations","Redox titrations","Complexometric titrations","Precipitation titrations"]],
+["Electrochemical Methods",["Conductometry","Potentiometry","Polarography"]],
+["Spectroscopic Methods",["UV-visible spectroscopy","IR spectroscopy","Fluorimetry","Flame photometry"]],
+["Chromatographic Methods",["Paper chromatography","Thin-layer chromatography","Column chromatography","HPLC","Gas chromatography"]]
+],
+"Pharmacotherapeutics-II":[
+["Cardiovascular Disorders",["Hypertension","Congestive heart failure","Angina pectoris","Myocardial infarction"]],
+["Respiratory Disorders",["Asthma","Chronic obstructive pulmonary disease","Respiratory infections"]],
+["Endocrine Disorders",["Diabetes mellitus","Thyroid disorders"]],
+["Gastrointestinal Disorders",["Peptic ulcer disease","Gastro-oesophageal reflux disease","Inflammatory bowel disorders"]],
+["Infectious Diseases",["Urinary tract infections","Tuberculosis","Malaria"]]
+],
+"Pharmaceutical Jurisprudence":[
+["Introduction to Pharmaceutical Legislation",["History of pharmaceutical legislation","Pharmacy Act","Drugs and Cosmetics Act"]],
+["Drugs and Cosmetics Rules",["Drug schedules","Manufacture and sale of drugs","Labelling and packaging requirements"]],
+["Professional Ethics",["Code of pharmaceutical ethics","Pharmacist responsibilities","Professional misconduct"]],
+["Other Relevant Laws",["Narcotic Drugs and Psychotropic Substances Act","Drug price control","Medicinal and Toilet Preparations Act"]]
+],
+"Medicinal Chemistry":[
+["General Principles",["Introduction to medicinal chemistry","Drug design concepts","Structure-activity relationships"]],
+["Drugs Acting on the Autonomic Nervous System",["Cholinergic drugs","Anticholinergic drugs","Adrenergic drugs","Adrenergic blockers"]],
+["Cardiovascular Drugs",["Antihypertensive agents","Antianginal agents","Antiarrhythmic agents"]],
+["Chemotherapeutic Agents",["Antibacterial agents","Antitubercular agents","Antifungal agents","Antiviral agents"]],
+["Other Therapeutic Classes",["Antihistamines","Antiulcer agents","Analgesics and anti-inflammatory agents"]]
+],
+"Pharmaceutical Formulations":[
+["Dosage Forms and Formulation Principles",["Introduction to dosage forms","Preformulation studies","Excipients and their functions"]],
+["Solid Dosage Forms",["Powders and granules","Tablets","Capsules"]],
+["Liquid Dosage Forms",["Solutions","Syrups and elixirs","Suspensions","Emulsions"]],
+["Semisolid and Other Dosage Forms",["Ointments and creams","Gels","Suppositories"]],
+["Sterile Preparations",["Parenteral preparations","Ophthalmic preparations","Sterilisation methods"]]
+]
+};
+
+let currentSubject="";
+let currentChapter=0;
+let currentTopic=0;
+let currentYear=3;
+
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('collapsed')}
+
 function showPage(page,el){
  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
  document.getElementById(page).classList.remove('hidden');
  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
- if(el) el.classList.add('active');
+ if(el)el.classList.add('active');
+ if(page==='progress')renderOverallProgress();
 }
+
 function loadSubjects(){
  const year=document.getElementById('year').value;
  const area=document.getElementById('subjectArea');
- if(!year){area.innerHTML='<p style="color:#b45309">Please select an academic year first.</p>';return;}
- const list=subjects[year]||[];
- area.innerHTML='<div class="card"><h2>'+['','First','Second','Third','Fourth','Fifth','Sixth'][year]+' Year Subjects</h2><p class="muted">Select a subject to continue.</p>'+list.map((s,i)=>'<div class="subject">'+s+'<button class="secondary" onclick="openSubject('+year+','+i+')">Open →</button><div style="clear:both"></div></div>').join('')+'</div>';
+ if(!year){area.innerHTML='<p class="muted">Please select an academic year first.</p>';return}
+ currentYear=Number(year);
+ area.innerHTML='<div class="card"><h2>'+['','First','Second','Third','Fourth','Fifth','Sixth'][year]+' Year Subjects</h2><p class="muted">Select a subject to view its learning structure.</p>'+subjects[year].map(s=>'<div class="subject"><strong>'+s+'</strong><button class="secondary" onclick="openSubject('+JSON.stringify(s)+')">Open →</button></div>').join('')+'</div>';
 }
-function openSubject(year,index){
- const subject=subjects[year][index];
- alert(subject+'\\n\\nThe chapter and topic learning area will be developed next.');
+
+function openSubject(name){
+ currentSubject=name;
+ document.getElementById('subjectHeading').textContent=name;
+ document.getElementById('subjectCrumb').textContent='Full Syllabus / Third Year / '+name;
+ const chapters=courseContent[name];
+ const area=document.getElementById('chapterArea');
+ if(!chapters){
+  area.innerHTML='<div class="card"><p>Chapter structure for this subject will be added next.</p></div>';
+ }else{
+  area.innerHTML=chapters.map((ch,i)=>'<div class="chapter"><div class="chapter-title" onclick="toggleChapter('+i+')"><strong>Chapter '+(i+1)+': '+ch[0]+'</strong><span>＋</span></div><div id="chapter-'+i+'" class="hidden">'+ch[1].map((t,j)=>'<div class="topic"><span>'+t+'</span><button class="secondary" onclick="openTopic('+i+','+j+')">Study →</button></div>').join('')+'</div></div>').join('');
+ }
+ updateSubjectProgress();
+ showPage('subjectPage');
+}
+
+function toggleChapter(i){document.getElementById('chapter-'+i).classList.toggle('hidden')}
+
+function topicKey(){return currentSubject+'-'+currentChapter+'-'+currentTopic}
+function openTopic(ch,ti){
+ currentChapter=ch;currentTopic=ti;
+ const data=courseContent[currentSubject];
+ document.getElementById('topicHeading').textContent=data[ch][1][ti];
+ document.getElementById('topicCrumb').textContent=currentSubject+' / Chapter '+(ch+1)+' / '+data[ch][0];
+ document.getElementById('topicDescription').textContent='Study '+data[ch][1][ti]+'. Detailed explanations, mechanisms, diagrams, tables, references and revision material will be added to this topic.';
+ document.getElementById('topicNavigation').innerHTML=data[ch][1].map((t,i)=>'<button class="topic-link '+(i===ti?'selected':'')+'" onclick="openTopic('+ch+','+i+')">'+t+'</button>').join('');
+ document.getElementById('personalNote').value=localStorage.getItem('note-'+topicKey())||'';
+ updateCompleteButton();
+ showPage('topicPage');
+}
+
+function saveNote(){
+ localStorage.setItem('note-'+topicKey(),document.getElementById('personalNote').value);
+ alert('Your personal note has been saved on this device.');
+}
+
+function bookmarkTopic(){
+ let saved=JSON.parse(localStorage.getItem('bookmarks')||'[]');
+ const key=topicKey();
+ if(saved.includes(key)){saved=saved.filter(x=>x!==key);alert('Bookmark removed.')}
+ else{saved.push(key);alert('Topic bookmarked.')}
+ localStorage.setItem('bookmarks',JSON.stringify(saved));
+}
+
+function isComplete(key){return JSON.parse(localStorage.getItem('completed')||'[]').includes(key)}
+
+function toggleComplete(){
+ let completed=JSON.parse(localStorage.getItem('completed')||'[]');
+ const key=topicKey();
+ if(completed.includes(key)){completed=completed.filter(x=>x!==key)}
+ else{completed.push(key)}
+ localStorage.setItem('completed',JSON.stringify(completed));
+ updateCompleteButton();
+ updateSubjectProgress();
+}
+
+function updateCompleteButton(){
+ const btn=document.getElementById('completeButton');
+ if(isComplete(topicKey())){btn.textContent='✓ Completed — undo';btn.style.background='#398454'}
+ else{btn.textContent='Mark as completed ✓';btn.style.background=''}
+}
+
+function updateSubjectProgress(){
+ const chapters=courseContent[currentSubject];
+ if(!chapters)return;
+ let total=0,done=0;
+ chapters.forEach((ch,i)=>ch[1].forEach((t,j)=>{total++;if(isComplete(currentSubject+'-'+i+'-'+j))done++}));
+ const percent=total?Math.round(done/total*100):0;
+ document.getElementById('subjectPercent').textContent=percent+'% completed';
+ document.getElementById('subjectProgress').style.width=percent+'%';
+}
+
+function renderOverallProgress(){
+ const completed=JSON.parse(localStorage.getItem('completed')||'[]');
+ document.getElementById('overallProgress').textContent=completed.length+' topics marked as completed on this device.';
 }
 </script>
 </body>
