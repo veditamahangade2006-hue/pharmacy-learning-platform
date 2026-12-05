@@ -1,35 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pharmacy Learning Platform</title>
-</head>
-
-<body>
-    <h1>Welcome to Pharmacy Learning Platform</h1>
-
-    <p>Your journey towards mastering pharmacy starts here.</p>
-
-    <h2>Explore Your Learning</h2>
-
-    <ul>
-        <li>Pharm.D</li>
-        <li>B.Pharm</li>
-        <li>Pharmacology</li>
-        <li>Pharmaceutics</li>
-        <li>Medicinal Chemistry</li>
-    </ul>
-
-</body>
-</html>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pharmora | Pharmacy Learning</title>
+
+<title>Pharmacy Learning Platform</title>
 
 <style>
 * {
@@ -40,8 +16,8 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f8faf9;
-    color: #263b3a;
+    background: #fafbf9;
+    color: #263b38;
     line-height: 1.6;
 }
 
@@ -55,100 +31,172 @@ header {
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: bold;
-    color: #176b61;
-    letter-spacing: -1px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #216b60;
 }
 
 nav a {
     text-decoration: none;
-    color: #536561;
+    color: #53645f;
     margin-left: 25px;
     font-size: 14px;
 }
 
 .hero {
-    padding: 85px 8% 75px;
-    background: #edf5f2;
+    padding: 85px 8%;
+    background: #edf4f1;
 }
 
-.hero small {
-    color: #278477;
+.hero-label {
+    color: #27776a;
+    font-size: 13px;
     font-weight: bold;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
 }
 
 .hero h1 {
-    font-size: clamp(36px, 5vw, 58px);
-    line-height: 1.15;
-    max-width: 650px;
+    max-width: 700px;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.2;
     margin: 18px 0;
-    color: #203c38;
+    color: #203d37;
 }
 
 .hero p {
-    max-width: 560px;
-    color: #647773;
-    font-size: 17px;
+    max-width: 620px;
+    font-size: 16px;
+    color: #647771;
 }
 
 .section {
-    padding: 55px 8%;
+    padding: 65px 8%;
 }
 
-.section h2 {
-    font-size: 27px;
+.section-heading {
     margin-bottom: 8px;
+    font-size: 27px;
 }
 
-.subtitle {
-    color: #788984;
-    margin-bottom: 28px;
+.section-description {
+    color: #778780;
+    margin-bottom: 30px;
 }
 
-.cards {
+.programs {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
 }
 
-.card {
+.program-card {
     background: white;
-    border: 1px solid #e6eeea;
+    border: 1px solid #e4ebe7;
     border-radius: 12px;
-    padding: 25px;
+    padding: 28px;
     transition: 0.2s;
 }
 
-.card:hover {
-    border-color: #8bbdb2;
+.program-card:hover {
+    border-color: #8ebbb0;
     transform: translateY(-3px);
 }
 
-.card span {
-    font-size: 13px;
-    color: #278477;
+.program-number {
+    color: #348477;
+    font-size: 12px;
     font-weight: bold;
+    letter-spacing: 1px;
 }
 
-.card h3 {
-    margin: 10px 0;
-    font-size: 19px;
+.program-card h3 {
+    font-size: 21px;
+    margin: 12px 0 7px;
 }
 
-.card p {
-    color: #71817d;
+.program-card p {
+    font-size: 14px;
+    color: #71817b;
+    min-height: 48px;
+}
+
+.program-card button,
+.university-card button {
+    margin-top: 20px;
+    padding: 10px 17px;
+    border: none;
+    border-radius: 6px;
+    background: #246f62;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.program-card button:hover,
+.university-card button:hover {
+    background: #18594f;
+}
+
+.university-section {
+    background: #f0f4f1;
+    display: none;
+}
+
+.university-card {
+    max-width: 420px;
+    background: white;
+    border: 1px solid #e1e9e4;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.university-card h3 {
+    margin: 8px 0;
+    font-size: 21px;
+}
+
+.university-card p {
+    color: #71817b;
     font-size: 14px;
 }
 
-footer {
-    padding: 25px 8%;
-    border-top: 1px solid #e6eeea;
-    color: #87938f;
+.selection-message {
+    margin-top: 22px;
+    color: #27776a;
+    font-size: 14px;
+}
+
+.process {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.process-item {
+    padding: 20px;
+    background: white;
+    border: 1px solid #e6ece8;
+    border-radius: 9px;
+}
+
+.process-item span {
+    color: #348477;
+    font-weight: bold;
     font-size: 13px;
+}
+
+.process-item h3 {
+    font-size: 16px;
+    margin-top: 8px;
+}
+
+footer {
     text-align: center;
+    padding: 25px;
+    border-top: 1px solid #e6ece8;
+    color: #89958f;
+    font-size: 13px;
 }
 
 @media (max-width: 600px) {
@@ -157,7 +205,7 @@ footer {
     }
 
     nav a {
-        margin-left: 10px;
+        margin-left: 12px;
         font-size: 12px;
     }
 
@@ -172,78 +220,163 @@ footer {
 <body>
 
 <header>
-    <div class="logo">pharmora.</div>
+    <div class="logo">Pharmacy Learning Platform</div>
+
     <nav>
         <a href="#programs">Programs</a>
-        <a href="#subjects">Subjects</a>
+        <a href="#how-it-works">How it works</a>
     </nav>
 </header>
 
 <section class="hero">
-    <small>Learn · Understand · Apply</small>
+    <div class="hero-label">A learning space for pharmacy students</div>
 
-    <h1>Pharmacy knowledge, organised for you.</h1>
+    <h1>Understand pharmacy. Connect knowledge. Learn with purpose.</h1>
 
     <p>
-        A learning space designed to help pharmacy students
-        understand concepts, connect knowledge and prepare
-        for their academic and professional journey.
+        Explore your pharmacy syllabus through an organised
+        learning platform. Find subjects, understand concepts
+        and access learning resources structured around your
+        academic curriculum.
     </p>
 </section>
 
 <section class="section" id="programs">
-    <h2>Explore your program</h2>
-    <p class="subtitle">Choose your academic pathway.</p>
 
-    <div class="cards">
-        <div class="card">
-            <span>PROGRAM 01</span>
-            <h3>Pharm.D</h3>
-            <p>Explore subjects, concepts and clinical learning resources.</p>
+    <h2 class="section-heading">Explore your program</h2>
+
+    <p class="section-description">
+        Begin by selecting your pharmacy qualification.
+    </p>
+
+    <div class="programs">
+
+        <div class="program-card">
+            <span class="program-number">PROGRAM 01</span>
+            <h3>D.Pharm</h3>
+            <p>Diploma in Pharmacy</p>
+            <button onclick="selectProgram('D.Pharm')">
+                Explore program →
+            </button>
         </div>
 
-        <div class="card">
-            <span>PROGRAM 02</span>
+        <div class="program-card">
+            <span class="program-number">PROGRAM 02</span>
             <h3>B.Pharm</h3>
-            <p>Build your pharmaceutical science knowledge step by step.</p>
+            <p>Bachelor of Pharmacy</p>
+            <button onclick="selectProgram('B.Pharm')">
+                Explore program →
+            </button>
         </div>
+
+        <div class="program-card">
+            <span class="program-number">PROGRAM 03</span>
+            <h3>Pharm.D</h3>
+            <p>Doctor of Pharmacy</p>
+            <button onclick="selectProgram('Pharm.D')">
+                Explore program →
+            </button>
+        </div>
+
     </div>
 </section>
 
-<section class="section" id="subjects">
-    <h2>Learning areas</h2>
-    <p class="subtitle">Explore the foundations of pharmacy.</p>
+<section class="section university-section" id="universities">
 
-    <div class="cards">
-        <div class="card">
-            <span>01</span>
-            <h3>Pharmacology</h3>
-            <p>Drugs, mechanisms, therapeutic uses and effects.</p>
-        </div>
+    <h2 class="section-heading">Select your university</h2>
 
-        <div class="card">
-            <span>02</span>
-            <h3>Pharmaceutics</h3>
-            <p>Dosage forms, formulation and drug delivery.</p>
-        </div>
+    <p class="section-description" id="selected-program">
+        Choose your university to continue.
+    </p>
 
-        <div class="card">
-            <span>03</span>
-            <h3>Medicinal Chemistry</h3>
-            <p>Drug structures, properties and chemical relationships.</p>
-        </div>
+    <div class="university-card">
+        <span class="program-number">INITIAL UNIVERSITY</span>
+        <h3>SPPU</h3>
+        <p>
+            Savitribai Phule Pune University
+        </p>
 
-        <div class="card">
-            <span>04</span>
-            <h3>Clinical Pharmacy</h3>
-            <p>Patient care, clinical cases and rational drug therapy.</p>
-        </div>
+        <button onclick="selectUniversity()">
+            Continue →
+        </button>
+
+        <p class="selection-message" id="message"></p>
     </div>
+
+</section>
+
+<section class="section" id="how-it-works">
+
+    <h2 class="section-heading">Your learning journey</h2>
+
+    <p class="section-description">
+        A structured way to navigate your academic syllabus.
+    </p>
+
+    <div class="process">
+
+        <div class="process-item">
+            <span>01</span>
+            <h3>Choose program</h3>
+        </div>
+
+        <div class="process-item">
+            <span>02</span>
+            <h3>Select university</h3>
+        </div>
+
+        <div class="process-item">
+            <span>03</span>
+            <h3>Choose academic year</h3>
+        </div>
+
+        <div class="process-item">
+            <span>04</span>
+            <h3>Select semester</h3>
+        </div>
+
+        <div class="process-item">
+            <span>05</span>
+            <h3>Explore subjects</h3>
+        </div>
+
+        <div class="process-item">
+            <span>06</span>
+            <h3>Start learning</h3>
+        </div>
+
+    </div>
+
 </section>
 
 <footer>
-    Pharmacy Learning Platform · Built for curious minds.
+    Pharmacy Learning Platform
 </footer>
+
+<script>
+let selectedProgram = "";
+
+function selectProgram(program) {
+    selectedProgram = program;
+
+    document.getElementById("universities").style.display = "block";
+
+    document.getElementById("selected-program").textContent =
+        "Selected program: " + program + ". Now choose your university.";
+
+    document.getElementById("message").textContent = "";
+
+    document.getElementById("universities").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function selectUniversity() {
+    document.getElementById("message").textContent =
+        "SPPU selected for " + selectedProgram +
+        ". Academic syllabus navigation is coming next.";
+}
+</script>
 
 </body>
 </html>
