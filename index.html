@@ -24,3 +24,227 @@
 </body>
 </html>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharmora | Pharmacy Learning</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8faf9;
+    color: #263b3a;
+    line-height: 1.6;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+    border-bottom: 1px solid #e8eeeb;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #176b61;
+    letter-spacing: -1px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #536561;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+.hero {
+    padding: 85px 8% 75px;
+    background: #edf5f2;
+}
+
+.hero small {
+    color: #278477;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.15;
+    max-width: 650px;
+    margin: 18px 0;
+    color: #203c38;
+}
+
+.hero p {
+    max-width: 560px;
+    color: #647773;
+    font-size: 17px;
+}
+
+.section {
+    padding: 55px 8%;
+}
+
+.section h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #788984;
+    margin-bottom: 28px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e6eeea;
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    border-color: #8bbdb2;
+    transform: translateY(-3px);
+}
+
+.card span {
+    font-size: 13px;
+    color: #278477;
+    font-weight: bold;
+}
+
+.card h3 {
+    margin: 10px 0;
+    font-size: 19px;
+}
+
+.card p {
+    color: #71817d;
+    font-size: 14px;
+}
+
+footer {
+    padding: 25px 8%;
+    border-top: 1px solid #e6eeea;
+    color: #87938f;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 18px 6%;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 12px;
+    }
+
+    .hero, .section {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">pharmora.</div>
+    <nav>
+        <a href="#programs">Programs</a>
+        <a href="#subjects">Subjects</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <small>Learn · Understand · Apply</small>
+
+    <h1>Pharmacy knowledge, organised for you.</h1>
+
+    <p>
+        A learning space designed to help pharmacy students
+        understand concepts, connect knowledge and prepare
+        for their academic and professional journey.
+    </p>
+</section>
+
+<section class="section" id="programs">
+    <h2>Explore your program</h2>
+    <p class="subtitle">Choose your academic pathway.</p>
+
+    <div class="cards">
+        <div class="card">
+            <span>PROGRAM 01</span>
+            <h3>Pharm.D</h3>
+            <p>Explore subjects, concepts and clinical learning resources.</p>
+        </div>
+
+        <div class="card">
+            <span>PROGRAM 02</span>
+            <h3>B.Pharm</h3>
+            <p>Build your pharmaceutical science knowledge step by step.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="subjects">
+    <h2>Learning areas</h2>
+    <p class="subtitle">Explore the foundations of pharmacy.</p>
+
+    <div class="cards">
+        <div class="card">
+            <span>01</span>
+            <h3>Pharmacology</h3>
+            <p>Drugs, mechanisms, therapeutic uses and effects.</p>
+        </div>
+
+        <div class="card">
+            <span>02</span>
+            <h3>Pharmaceutics</h3>
+            <p>Dosage forms, formulation and drug delivery.</p>
+        </div>
+
+        <div class="card">
+            <span>03</span>
+            <h3>Medicinal Chemistry</h3>
+            <p>Drug structures, properties and chemical relationships.</p>
+        </div>
+
+        <div class="card">
+            <span>04</span>
+            <h3>Clinical Pharmacy</h3>
+            <p>Patient care, clinical cases and rational drug therapy.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    Pharmacy Learning Platform · Built for curious minds.
+</footer>
+
+</body>
+</html>
+
