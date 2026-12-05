@@ -1,383 +1,283 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="description" content="A connected learning platform for pharmacy and biomedical sciences.">
 <title>Pharmacy Learning Platform</title>
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root{
+  --bg:#f8faf9;--surface:#fff;--surface-soft:#f0f5f2;--text:#243a35;
+  --muted:#6c7d77;--line:#e2eae5;--accent:#267264;--accent-dark:#1c5b50;
+  --sidebar:260px;--shadow:0 8px 28px rgba(31,65,54,.07)
 }
-
-body {
-    font-family: Arial, sans-serif;
-    background: #fafbf9;
-    color: #263b38;
-    line-height: 1.6;
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+.sidebar{
+ position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--surface);
+ border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;
+ z-index:20;transition:width .2s ease,transform .2s ease
 }
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 8%;
-    background: white;
-    border-bottom: 1px solid #e8eeeb;
+.sidebar.collapsed{width:76px}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 8px 22px;min-height:54px}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:var(--surface-soft);display:grid;place-items:center;color:var(--accent);font-weight:800}
+.brand-name{font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden}
+.sidebar.collapsed .brand-name,.sidebar.collapsed .nav-label,.sidebar.collapsed .nav-heading,.sidebar.collapsed .pin-label{display:none}
+.nav-heading{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#94a29c;padding:13px 10px 7px}
+.nav-list{display:grid;gap:4px}
+.nav-link{width:100%;border:0;background:transparent;color:#53665f;text-align:left;text-decoration:none;
+ display:flex;align-items:center;gap:13px;padding:11px 12px;border-radius:9px;font-size:13px;white-space:nowrap}
+.nav-link:hover,.nav-link.active{background:var(--surface-soft);color:var(--accent-dark)}
+.nav-icon{width:19px;flex:0 0 19px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.pin-button{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;background:transparent;border:0;color:var(--muted);font-size:12px;border-radius:8px}
+.pin-button:hover{background:var(--surface-soft)}
+.main{margin-left:var(--sidebar);min-height:100vh;transition:margin-left .2s ease}
+.main.wide{margin-left:76px}
+.topbar{height:70px;background:rgba(255,255,255,.9);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
+.topbar-left,.topbar-right{display:flex;align-items:center;gap:14px}
+.icon-button{border:1px solid var(--line);background:#fff;border-radius:9px;width:38px;height:38px;color:var(--muted)}
+.search{width:min(340px,38vw);border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:#fbfcfb;outline:none;font-size:13px}
+.search:focus,input:focus,select:focus{border-color:#83b8aa;box-shadow:0 0 0 3px rgba(38,114,100,.08)}
+.account-button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 13px;color:var(--text);font-size:12px}
+.content{max-width:1120px;margin:0 auto;padding:52px 38px 70px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);font-weight:750}
+h1{font-size:clamp(29px,4vw,42px);line-height:1.18;letter-spacing:-1.1px;margin:12px 0 12px;max-width:720px}
+.intro{max-width:670px;color:var(--muted);font-size:15px}
+.section-title{font-size:21px;margin:42px 0 7px}
+.section-subtitle{font-size:13px;color:var(--muted);margin-bottom:20px}
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:27px}
+.category-card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:23px;min-height:205px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 2px 8px rgba(31,65,54,.02)}
+.category-card:hover{border-color:#a8c9bf;box-shadow:var(--shadow);transform:translateY(-2px)}
+.category-icon{width:38px;height:38px;border-radius:10px;background:var(--surface-soft);display:grid;place-items:center;color:var(--accent);font-size:18px}
+.category-card h2{font-size:17px;margin:17px 0 6px}
+.category-card p{font-size:12px;color:var(--muted);margin-bottom:18px}
+.text-button{border:0;background:transparent;color:var(--accent);font-weight:700;font-size:12px;margin-top:auto;padding:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:23px;margin-top:22px}
+.panel h2{font-size:18px;margin-bottom:7px}
+.panel p{font-size:13px;color:var(--muted)}
+.pathway-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
+.field select,.field input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);font-size:13px}
+.primary-button{margin-top:17px;background:var(--accent);border:0;border-radius:8px;color:#fff;padding:10px 16px;font-size:12px;font-weight:700}
+.primary-button:hover{background:var(--accent-dark)}
+.notice{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--surface-soft);font-size:12px;color:#52675f}
+.hidden{display:none!important}
+.page-title{font-size:28px;margin:5px 0 8px}
+.back-button{border:0;background:transparent;color:var(--accent);font-size:12px;margin-bottom:15px}
+.resource-list{display:grid;gap:9px;margin-top:18px}
+.resource-item{border:1px solid var(--line);padding:14px;border-radius:9px;background:#fff;display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.resource-item span{color:var(--muted);font-size:11px}
+.guest-note{font-size:11px;color:var(--muted);margin-top:12px}
+footer{border-top:1px solid var(--line);padding:22px 38px;text-align:center;color:#91a099;font-size:11px}
+.overlay{display:none}
+@media(max-width:850px){
+ .category-grid{grid-template-columns:1fr}
+ .category-card{min-height:160px}
+ .pathway-grid{grid-template-columns:1fr}
+ .content{padding:36px 22px}
+ .topbar{padding:0 18px}
 }
-
-.logo {
-    font-size: 21px;
-    font-weight: 700;
-    color: #216b60;
-}
-
-nav a {
-    text-decoration: none;
-    color: #53645f;
-    margin-left: 25px;
-    font-size: 14px;
-}
-
-.hero {
-    padding: 85px 8%;
-    background: #edf4f1;
-}
-
-.hero-label {
-    color: #27776a;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-.hero h1 {
-    max-width: 700px;
-    font-size: clamp(34px, 5vw, 52px);
-    line-height: 1.2;
-    margin: 18px 0;
-    color: #203d37;
-}
-
-.hero p {
-    max-width: 620px;
-    font-size: 16px;
-    color: #647771;
-}
-
-.section {
-    padding: 65px 8%;
-}
-
-.section-heading {
-    margin-bottom: 8px;
-    font-size: 27px;
-}
-
-.section-description {
-    color: #778780;
-    margin-bottom: 30px;
-}
-
-.programs {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-.program-card {
-    background: white;
-    border: 1px solid #e4ebe7;
-    border-radius: 12px;
-    padding: 28px;
-    transition: 0.2s;
-}
-
-.program-card:hover {
-    border-color: #8ebbb0;
-    transform: translateY(-3px);
-}
-
-.program-number {
-    color: #348477;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.program-card h3 {
-    font-size: 21px;
-    margin: 12px 0 7px;
-}
-
-.program-card p {
-    font-size: 14px;
-    color: #71817b;
-    min-height: 48px;
-}
-
-.program-card button,
-.university-card button {
-    margin-top: 20px;
-    padding: 10px 17px;
-    border: none;
-    border-radius: 6px;
-    background: #246f62;
-    color: white;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.program-card button:hover,
-.university-card button:hover {
-    background: #18594f;
-}
-
-.university-section {
-    background: #f0f4f1;
-    display: none;
-}
-
-.university-card {
-    max-width: 420px;
-    background: white;
-    border: 1px solid #e1e9e4;
-    border-radius: 12px;
-    padding: 25px;
-}
-
-.university-card h3 {
-    margin: 8px 0;
-    font-size: 21px;
-}
-
-.university-card p {
-    color: #71817b;
-    font-size: 14px;
-}
-
-.selection-message {
-    margin-top: 22px;
-    color: #27776a;
-    font-size: 14px;
-}
-
-.process {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 15px;
-}
-
-.process-item {
-    padding: 20px;
-    background: white;
-    border: 1px solid #e6ece8;
-    border-radius: 9px;
-}
-
-.process-item span {
-    color: #348477;
-    font-weight: bold;
-    font-size: 13px;
-}
-
-.process-item h3 {
-    font-size: 16px;
-    margin-top: 8px;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    border-top: 1px solid #e6ece8;
-    color: #89958f;
-    font-size: 13px;
-}
-
-@media (max-width: 600px) {
-    header {
-        padding: 18px 6%;
-    }
-
-    nav a {
-        margin-left: 12px;
-        font-size: 12px;
-    }
-
-    .hero, .section {
-        padding-left: 6%;
-        padding-right: 6%;
-    }
+@media(max-width:650px){
+ .sidebar{transform:translateX(-100%);width:270px!important;box-shadow:var(--shadow)}
+ .sidebar.mobile-open{transform:translateX(0)}
+ .sidebar.collapsed{width:270px}
+ .sidebar.collapsed .brand-name,.sidebar.collapsed .nav-label,.sidebar.collapsed .nav-heading,.sidebar.collapsed .pin-label{display:block}
+ .main,.main.wide{margin-left:0}
+ .overlay.show{display:block;position:fixed;inset:0;background:rgba(17,35,29,.25);z-index:15}
+ .search{width:min(48vw,220px)}
+ .content{padding:30px 18px}
+ .topbar{height:62px}
 }
 </style>
 </head>
-
 <body>
-
-<header>
-    <div class="logo">Pharmacy Learning Platform</div>
-
-    <nav>
-        <a href="#programs">Programs</a>
-        <a href="#how-it-works">How it works</a>
+<div class="app">
+  <div class="overlay" id="overlay" onclick="closeMobileMenu()"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand"><div class="brand-mark">P</div><div class="brand-name">Pharmacy Learning Platform</div></div>
+    <div class="nav-heading">Learning</div>
+    <nav class="nav-list">
+      <button class="nav-link active" onclick="showHome()"><span class="nav-icon">⌂</span><span class="nav-label">Home</span></button>
+      <button class="nav-link" onclick="openCategory('syllabus')"><span class="nav-icon">▤</span><span class="nav-label">Full Syllabus</span></button>
+      <button class="nav-link" onclick="openCategory('revision')"><span class="nav-icon">◷</span><span class="nav-label">Exam Revision</span></button>
+      <button class="nav-link" onclick="openCategory('explore')"><span class="nav-icon">⌕</span><span class="nav-label">Explore Knowledge</span></button>
     </nav>
-</header>
-
-<section class="hero">
-    <div class="hero-label">A learning space for pharmacy students</div>
-
-    <h1>Understand pharmacy. Connect knowledge. Learn with purpose.</h1>
-
-    <p>
-        Explore your pharmacy syllabus through an organised
-        learning platform. Find subjects, understand concepts
-        and access learning resources structured around your
-        academic curriculum.
-    </p>
-</section>
-
-<section class="section" id="programs">
-
-    <h2 class="section-heading">Explore your program</h2>
-
-    <p class="section-description">
-        Begin by selecting your pharmacy qualification.
-    </p>
-
-    <div class="programs">
-
-        <div class="program-card">
-            <span class="program-number">PROGRAM 01</span>
-            <h3>D.Pharm</h3>
-            <p>Diploma in Pharmacy</p>
-            <button onclick="selectProgram('D.Pharm')">
-                Explore program →
-            </button>
-        </div>
-
-        <div class="program-card">
-            <span class="program-number">PROGRAM 02</span>
-            <h3>B.Pharm</h3>
-            <p>Bachelor of Pharmacy</p>
-            <button onclick="selectProgram('B.Pharm')">
-                Explore program →
-            </button>
-        </div>
-
-        <div class="program-card">
-            <span class="program-number">PROGRAM 03</span>
-            <h3>Pharm.D</h3>
-            <p>Doctor of Pharmacy</p>
-            <button onclick="selectProgram('Pharm.D')">
-                Explore program →
-            </button>
-        </div>
-
+    <div class="nav-heading">Your tools</div>
+    <nav class="nav-list">
+      <button class="nav-link" onclick="requireAccount('Calendar')"><span class="nav-icon">▦</span><span class="nav-label">Calendar</span></button>
+      <button class="nav-link" onclick="requireAccount('Saved Resources')"><span class="nav-icon">☆</span><span class="nav-label">Saved Resources</span></button>
+      <button class="nav-link" onclick="requireAccount('My Workspace')"><span class="nav-icon">▧</span><span class="nav-label">My Workspace</span></button>
+      <button class="nav-link" onclick="requireAccount('My Progress')"><span class="nav-icon">▥</span><span class="nav-label">My Progress</span></button>
+      <button class="nav-link" onclick="requireAccount('Rewards')"><span class="nav-icon">◇</span><span class="nav-label">Rewards</span></button>
+      <button class="nav-link" onclick="showAI()"><span class="nav-icon">✳</span><span class="nav-label">AI Assistant</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="pin-button" onclick="togglePin()"><span class="nav-icon" id="pinIcon">📌</span><span class="pin-label" id="pinLabel">Unpin sidebar</span></button>
     </div>
-</section>
+  </aside>
 
-<section class="section university-section" id="universities">
+  <main class="main" id="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-button" aria-label="Open navigation" onclick="toggleMobileMenu()">☰</button>
+        <input class="search" id="globalSearch" type="search" placeholder="Search any pharmacy topic..." onkeydown="if(event.key==='Enter') searchTopic()">
+      </div>
+      <div class="topbar-right"><button class="account-button" onclick="showAccountMessage()">Sign up / Log in</button></div>
+    </header>
 
-    <h2 class="section-heading">Select your university</h2>
+    <div class="content">
+      <section id="homeView">
+        <div class="eyebrow">A learning space for pharmacy and biomedical sciences</div>
+        <h1>Understand pharmacy. Connect knowledge. Learn with purpose.</h1>
+        <p class="intro">Study your syllabus, prepare for examinations, or explore any topic independently. Start learning without creating an account.</p>
 
-    <p class="section-description" id="selected-program">
-        Choose your university to continue.
-    </p>
+        <h2 class="section-title">Choose how you want to learn</h2>
+        <p class="section-subtitle">Three connected ways to study, revise and explore.</p>
+        <div class="category-grid">
+          <article class="category-card">
+            <div class="category-icon">▤</div><h2>Full Syllabus Coverage</h2>
+            <p>Complete subject-wise and topic-wise learning, with progress tracking and assessments for registered students.</p>
+            <button class="text-button" onclick="openCategory('syllabus')">Explore syllabus →</button>
+          </article>
+          <article class="category-card">
+            <div class="category-icon">◷</div><h2>Last-Minute Exam Revision</h2>
+            <p>PYQs, one-page revision, short notes, flowcharts, diagrams and practice questions.</p>
+            <button class="text-button" onclick="openCategory('revision')">Start revising →</button>
+          </article>
+          <article class="category-card">
+            <div class="category-icon">⌕</div><h2>Explore Knowledge</h2>
+            <p>Deep-dive into pharmacy and biomedical topics, research papers, articles and independent projects.</p>
+            <button class="text-button" onclick="openCategory('explore')">Explore topics →</button>
+          </article>
+        </div>
+        <div class="panel">
+          <h2>New here?</h2>
+          <p>You can browse learning resources as a guest. Create an account when you want to save notes, bookmarks, progress or personal work.</p>
+          <p class="guest-note">Guest access is open. Personal workspace features will require an account.</p>
+        </div>
+      </section>
 
-    <div class="university-card">
-        <span class="program-number">INITIAL UNIVERSITY</span>
-        <h3>SPPU</h3>
-        <p>
-            Savitribai Phule Pune University
-        </p>
+      <section id="categoryView" class="hidden">
+        <button class="back-button" onclick="showHome()">← Back to home</button>
+        <div class="eyebrow" id="categoryEyebrow">Learning</div>
+        <h1 class="page-title" id="categoryTitle">Full Syllabus Coverage</h1>
+        <p class="intro" id="categoryDescription"></p>
+        <div class="panel" id="academicPanel">
+          <h2>Select your academic pathway</h2>
+          <p>Choose your course and university to find the relevant syllabus. Academic years and subjects will depend on the selected course and university.</p>
+          <div class="pathway-grid">
+            <div class="field"><label for="course">Course</label><select id="course"><option value="">Select course</option><option>D.Pharm</option><option>B.Pharm</option><option>Pharm.D</option></select></div>
+            <div class="field"><label for="university">University</label><select id="university"><option value="">Select university</option><option value="SPPU">SPPU</option><option value="other">Other / not listed</option></select></div>
+            <div class="field"><label for="academicYear">Academic year (optional for browsing)</label><input id="academicYear" placeholder="e.g. Second year"></div>
+          </div>
+          <button class="primary-button" onclick="continuePathway()">Continue</button>
+          <div class="notice hidden" id="pathwayNotice"></div>
+        </div>
+        <div class="panel hidden" id="explorePanel">
+          <h2>Explore any topic</h2>
+          <p>This area is independent of course, university and academic year.</p>
+          <div class="field" style="margin-top:16px"><label for="exploreSearch">Topic or question</label><input id="exploreSearch" placeholder="e.g. Antimicrobial resistance"></div>
+          <button class="primary-button" onclick="exploreTopic()">Explore topic</button>
+          <div class="notice hidden" id="exploreNotice"></div>
+        </div>
+      </section>
 
-        <button onclick="selectUniversity()">
-            Continue →
-        </button>
-
-        <p class="selection-message" id="message"></p>
+      <section id="toolView" class="hidden">
+        <button class="back-button" onclick="showHome()">← Back to home</button>
+        <div class="eyebrow">Platform tool</div>
+        <h1 class="page-title" id="toolTitle"></h1>
+        <p class="intro" id="toolDescription"></p>
+        <div class="panel"><h2>Account required</h2><p id="toolMessage">Create an account to use this personal feature.</p><button class="primary-button" onclick="showAccountMessage()">Sign up / Log in</button></div>
+      </section>
     </div>
-
-</section>
-
-<section class="section" id="how-it-works">
-
-    <h2 class="section-heading">Your learning journey</h2>
-
-    <p class="section-description">
-        A structured way to navigate your academic syllabus.
-    </p>
-
-    <div class="process">
-
-        <div class="process-item">
-            <span>01</span>
-            <h3>Choose program</h3>
-        </div>
-
-        <div class="process-item">
-            <span>02</span>
-            <h3>Select university</h3>
-        </div>
-
-        <div class="process-item">
-            <span>03</span>
-            <h3>Choose academic year</h3>
-        </div>
-
-        <div class="process-item">
-            <span>04</span>
-            <h3>Select semester</h3>
-        </div>
-
-        <div class="process-item">
-            <span>05</span>
-            <h3>Explore subjects</h3>
-        </div>
-
-        <div class="process-item">
-            <span>06</span>
-            <h3>Start learning</h3>
-        </div>
-
-    </div>
-
-</section>
-
-<footer>
-    Pharmacy Learning Platform
-</footer>
+    <footer>Pharmacy Learning Platform · Built for learning, revision and discovery</footer>
+  </main>
+</div>
 
 <script>
-let selectedProgram = "";
+const sidebar=document.getElementById('sidebar');
+const main=document.getElementById('main');
+const overlay=document.getElementById('overlay');
+let currentCategory='';
 
-function selectProgram(program) {
-    selectedProgram = program;
-
-    document.getElementById("universities").style.display = "block";
-
-    document.getElementById("selected-program").textContent =
-        "Selected program: " + program + ". Now choose your university.";
-
-    document.getElementById("message").textContent = "";
-
-    document.getElementById("universities").scrollIntoView({
-        behavior: "smooth"
-    });
+function togglePin(){
+  if(window.innerWidth<=650){toggleMobileMenu();return;}
+  const collapsed=sidebar.classList.toggle('collapsed');
+  main.classList.toggle('wide',collapsed);
+  localStorage.setItem('sidebarCollapsed',collapsed?'yes':'no');
+  document.getElementById('pinLabel').textContent=collapsed?'Pin sidebar':'Unpin sidebar';
+  document.getElementById('pinIcon').textContent=collapsed?'📍':'📌';
 }
-
-function selectUniversity() {
-    document.getElementById("message").textContent =
-        "SPPU selected for " + selectedProgram +
-        ". Academic syllabus navigation is coming next.";
+(function restoreSidebar(){
+  if(window.innerWidth>650 && localStorage.getItem('sidebarCollapsed')==='yes'){
+    sidebar.classList.add('collapsed');main.classList.add('wide');
+    document.getElementById('pinLabel').textContent='Pin sidebar';
+    document.getElementById('pinIcon').textContent='📍';
+  }
+})();
+function toggleMobileMenu(){sidebar.classList.toggle('mobile-open');overlay.classList.toggle('show');}
+function closeMobileMenu(){sidebar.classList.remove('mobile-open');overlay.classList.remove('show');}
+function showView(id){
+  ['homeView','categoryView','toolView'].forEach(v=>document.getElementById(v).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  closeMobileMenu();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
+function showHome(){showView('homeView');}
+function openCategory(type){
+  currentCategory=type;
+  const details={
+    syllabus:['Full Syllabus Coverage','Study your university syllabus systematically, from subjects and chapters down to individual topics.'],
+    revision:['Last-Minute Exam Revision','Access authentic previous-year papers, topic-wise revision resources and practice assessments.'],
+    explore:['Explore Knowledge','Explore any pharmacy or biomedical topic independently, without selecting a course or university.']
+  }[type];
+  document.getElementById('categoryTitle').textContent=details[0];
+  document.getElementById('categoryDescription').textContent=details[1];
+  document.getElementById('categoryEyebrow').textContent=type==='explore'?'Independent learning':'Academic learning';
+  document.getElementById('academicPanel').classList.toggle('hidden',type==='explore');
+  document.getElementById('explorePanel').classList.toggle('hidden',type!=='explore');
+  showView('categoryView');
+}
+function continuePathway(){
+  const course=document.getElementById('course').value;
+  const university=document.getElementById('university').value;
+  const year=document.getElementById('academicYear').value.trim();
+  const notice=document.getElementById('pathwayNotice');
+  notice.classList.remove('hidden');
+  if(!course||!university){notice.textContent='Please select a course and university to continue.';return;}
+  const uniLabel=university==='SPPU'?'SPPU':'Other / not listed';
+  notice.textContent=`Selected: ${course} · ${uniLabel}${year?' · '+year:''}. The next build step will connect this selection to the correct academic-year and subject data.`;
+}
+function exploreTopic(){
+  const topic=document.getElementById('exploreSearch').value.trim();
+  const notice=document.getElementById('exploreNotice');
+  notice.classList.remove('hidden');
+  notice.textContent=topic?`Topic search for “${topic}” is ready for the search system to be connected.`:'Enter a topic or question first.';
+}
+function searchTopic(){
+  const value=document.getElementById('globalSearch').value.trim();
+  if(!value)return;
+  openCategory('explore');
+  document.getElementById('exploreSearch').value=value;
+  exploreTopic();
+}
+function requireAccount(name){
+  document.getElementById('toolTitle').textContent=name;
+  document.getElementById('toolDescription').textContent=`Your ${name.toLowerCase()} will be available across your account.`;
+  document.getElementById('toolMessage').textContent=`Sign up or log in to create and access your personal ${name.toLowerCase()}. Browsing the learning resources remains open to guests.`;
+  showView('toolView');
+}
+function showAI(){
+  document.getElementById('toolTitle').textContent='AI Assistant';
+  document.getElementById('toolDescription').textContent='A platform-wide assistant for learning doubts, explanations and research questions.';
+  document.getElementById('toolMessage').textContent='The AI service will be connected after the secure backend is set up. No API keys will be placed in this public website code.';
+  showView('toolView');
+}
+function showAccountMessage(){requireAccount('Personal account');}
 </script>
-
 </body>
 </html>
-
