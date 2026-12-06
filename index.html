@@ -257,7 +257,7 @@ function loadSubjects(){
  const area=document.getElementById('subjectArea');
  if(!year){area.innerHTML='<p class="muted">Please select an academic year first.</p>';return}
  currentYear=Number(year);
- area.innerHTML='<div class="card"><h2>'+['','First','Second','Third','Fourth','Fifth','Sixth'][year]+' Year Subjects</h2><p class="muted">Select a subject to view its learning structure.</p>'+subjects[year].map(s=>'<div class="subject"><strong>'+s+'</strong><button class="secondary" onclick="openSubject('+JSON.stringify(s)+')">Open →</button></div>').join('')+'</div>';
+ area.innerHTML='<div class="card"><h2>'+['','First','Second','Third','Fourth','Fifth','Sixth'][year]+' Year Subjects</h2><p class="muted">Select a subject to view its learning structure.</p>'+subjects[year].map(s=>'<div class="subject"><strong>'+s+'</strong><button class="secondary" onclick="openSubject(&quot;'+s+'&quot;)">Open →</button></div>').join('')+'</div>';
 }
 
 function openSubject(name){
